@@ -159,6 +159,19 @@
     .certificate-modal-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:15px;color:white;font-size:13px}
     .certificate-modal-actions a{color:#17232d;font-weight:800;background:var(--yellow);border-radius:35px;padding:11px 17px}
     .certificate-modal-close{position:absolute;top:17px;right:25px;border:1px solid #ffffff99;color:#fff;background:#17232d;border-radius:50%;font-size:25px;line-height:1;height:47px;width:47px}
+
+    /* Two authentic course certificates, with a consistent accessible preview */
+    .cert-shell + .cert-shell{margin-top:40px}
+    .cert-shell--aws{background:#f5f9f8;box-shadow:17px 17px 0 #b4d6d2}
+    .cert-shell--aws .cert-preview{order:2;background:#142431}
+    .cert-shell--aws .cert-info{order:1}
+    .cert-shell--aws .cert-preview img{border-color:#314955;aspect-ratio:1184/911}
+    .cert-shell--aws .cert-label{background:#c5ece5}
+    .cert-shell--aws .issuer{color:#386c68}
+    .cert-shell--aws .cert-zoom-hint{background:#f7e66b;color:#192733}
+    .cert-credly{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:13px;color:#255f60;text-decoration:underline;text-underline-offset:4px;margin:8px 0 2px}
+    .cert-credly:hover,.cert-credly:focus-visible{color:#1a4145}
+    @media(max-width:850px){.cert-shell--aws .cert-preview{order:0}.cert-shell--aws .cert-info{order:1}}
     /* contact */
     .contact{background:var(--yellow);padding:125px 0 85px}
     .contact .display{font-size:clamp(66px,10vw,155px);margin:16px 0 35px}
@@ -212,10 +225,10 @@
   <div class="wrap">
     <div class="cert-top reveal">
       <div><span class="eyebrow">06 / Professional learning</span><h2 class="display-sm" id="certificates-heading">MY <span style="color:#7263ba">CERTIFICATES.</span></h2></div>
-      <p>Coursework and learning milestones that strengthen the foundation behind my projects and technical skills.</p>
+      <p>Verified course-completion milestones in programming and cloud fundamentals, supporting my development in IT and data-focused work.</p>
     </div>
     <article class="cert-shell reveal" data-delay="1">
-      <button type="button" class="cert-preview" id="openCertificateImage" aria-label="View Oracle Academy Java Fundamentals course completion certificate in full size">
+      <button type="button" class="cert-preview" id="openCertificateImage" data-cert="oracle" aria-label="View Oracle Academy Java Fundamentals course completion certificate in full size">
         <img src="assets/oracle-java-fundamentals-certificate.png" alt="Oracle Academy Award of Course Completion for Java Fundamentals, presented to John Christopher Bryan Banares on 19 June 2024" loading="lazy" width="1055" height="812">
         <span class="cert-zoom-hint" aria-hidden="true">⤢ View full certificate</span>
       </button>
@@ -225,8 +238,24 @@
         <p class="issuer">Oracle Academy</p>
         <p class="detail">Award of Course Completion for the Java Fundamentals course, recognizing satisfactory completion of all coursework.</p>
         <div class="cert-meta"><div><small>Issued</small><strong>June 19, 2024</strong></div><div><small>Course</small><strong>Java Fundamentals</strong></div></div>
-        <div class="cert-actions"><button class="btn ink cert-open" type="button" id="viewCertificate">View certificate ↗</button><a class="btn light" href="assets/oracle-java-fundamentals-certificate.png" download="John_Banares_Oracle_Academy_Java_Fundamentals.png">Save image ↓</a></div>
+        <div class="cert-actions"><button class="btn ink cert-open" type="button" id="viewCertificate" data-cert="oracle">View certificate ↗</button><a class="btn light" href="assets/oracle-java-fundamentals-certificate.png" download="John_Banares_Oracle_Academy_Java_Fundamentals.png">Save image ↓</a></div>
         <p class="cert-note">Official course completion award · Oracle Academy</p>
+      </div>
+    </article>
+    <article class="cert-shell cert-shell--aws reveal" data-delay="2" aria-label="AWS Academy Cloud Foundations certificate">
+      <button type="button" class="cert-preview" data-cert="aws" aria-label="View AWS Academy Cloud Foundations course completion certificate in full size">
+        <img src="assets/aws-cloud-foundations-certificate.jpg" alt="AWS Academy Certificate of Completion: Cloud Foundations training badge awarded to John Christopher Bryan B. Bañares on November 20, 2026, for 20 completed hours" loading="lazy" width="1184" height="911">
+        <span class="cert-zoom-hint" aria-hidden="true">⤢ View full certificate</span>
+      </button>
+      <div class="cert-info">
+        <span class="cert-label">✦ Cloud training completion</span>
+        <h3>Cloud Foundations</h3>
+        <p class="issuer">AWS Academy</p>
+        <p class="detail">Completed the AWS Academy Graduate — Cloud Foundations training, earning a course completion certificate and training badge.</p>
+        <div class="cert-meta"><div><small>Issued</small><strong>November 20, 2026</strong></div><div><small>Training duration</small><strong>20 hours</strong></div></div>
+        <div class="cert-actions"><button class="btn ink cert-open" type="button" data-cert="aws">View certificate ↗</button><a class="btn light" href="assets/aws-cloud-foundations-certificate.jpg" download="John_Banares_AWS_Academy_Cloud_Foundations.jpg">Save image ↓</a></div>
+        <a class="cert-credly" href="https://www.credly.com/go/mNg4MivF" target="_blank" rel="noopener noreferrer" aria-label="Open AWS Academy Cloud Foundations digital badge on Credly">View digital badge on Credly ↗</a>
+        <p class="cert-note">AWS Academy Graduate · Cloud Foundations · Training Badge</p>
       </div>
     </article>
   </div>
@@ -237,8 +266,8 @@
 <div class="certificate-modal" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="certificateModalTitle" aria-hidden="true">
   <button type="button" class="certificate-modal-close" id="closeCertificateModal" aria-label="Close certificate preview">×</button>
   <div class="certificate-modal-inner">
-    <img src="assets/oracle-java-fundamentals-certificate.png" alt="Full-size Oracle Academy Java Fundamentals course completion award presented to John Christopher Bryan Banares, dated June 19, 2024" width="1055" height="812">
-    <div class="certificate-modal-actions"><span id="certificateModalTitle">Oracle Academy · Java Fundamentals · June 19, 2024</span><a href="assets/oracle-java-fundamentals-certificate.png" download="John_Banares_Oracle_Academy_Java_Fundamentals.png">Save image ↓</a></div>
+    <img id="certificateModalImage" src="assets/oracle-java-fundamentals-certificate.png" alt="Oracle Academy Java Fundamentals course completion certificate" width="1055" height="812">
+    <div class="certificate-modal-actions"><span id="certificateModalTitle">Oracle Academy · Java Fundamentals · June 19, 2024</span><a id="certificateModalDownload" href="assets/oracle-java-fundamentals-certificate.png" download="John_Banares_Oracle_Academy_Java_Fundamentals.png">Save image ↓</a></div>
   </div>
 </div>
 <script>
@@ -265,11 +294,31 @@ document.documentElement.classList.add('js');
  document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')showShot(shot-1);if(e.key==='ArrowRight')showShot(shot+1)});
  const certificateModal=document.getElementById('certificateModal');
  const certClose=document.getElementById('closeCertificateModal');
+ const certificateModalImage=document.getElementById('certificateModalImage');
+ const certificateModalTitle=document.getElementById('certificateModalTitle');
+ const certificateModalDownload=document.getElementById('certificateModalDownload');
+ const certificates={
+   oracle:{src:'assets/oracle-java-fundamentals-certificate.png',alt:'Oracle Academy Java Fundamentals course completion certificate issued June 19, 2024',title:'Oracle Academy · Java Fundamentals · June 19, 2024',download:'John_Banares_Oracle_Academy_Java_Fundamentals.png',width:1055,height:812},
+   aws:{src:'assets/aws-cloud-foundations-certificate.jpg',alt:'AWS Academy Cloud Foundations course completion certificate issued November 20, 2026',title:'AWS Academy · Cloud Foundations · November 20, 2026',download:'John_Banares_AWS_Academy_Cloud_Foundations.jpg',width:1184,height:911}
+ };
  let certFocusReturn=null;
- function openCertificateModal(e){certFocusReturn=e&&e.currentTarget?e.currentTarget:document.activeElement;certificateModal.classList.add('open');certificateModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');certClose.focus()}
+ function openCertificateModal(e){
+   const cert=certificates[e.currentTarget.dataset.cert];if(!cert)return;
+   certFocusReturn=e.currentTarget;
+   certificateModalImage.src=cert.src;
+   certificateModalImage.alt=cert.alt;
+   certificateModalImage.width=cert.width;
+   certificateModalImage.height=cert.height;
+   certificateModalTitle.textContent=cert.title;
+   certificateModalDownload.href=cert.src;
+   certificateModalDownload.download=cert.download;
+   certificateModal.classList.add('open');
+   certificateModal.setAttribute('aria-hidden','false');
+   document.body.classList.add('modal-open');
+   certClose.focus();
+ }
  function closeCertificateModal(){certificateModal.classList.remove('open');certificateModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');if(certFocusReturn && typeof certFocusReturn.focus==='function')certFocusReturn.focus()}
- document.getElementById('openCertificateImage').addEventListener('click',openCertificateModal);
- document.getElementById('viewCertificate').addEventListener('click',openCertificateModal);
+ document.querySelectorAll('[data-cert]').forEach(button=>button.addEventListener('click',openCertificateModal));
  certClose.addEventListener('click',closeCertificateModal);
  certificateModal.addEventListener('click',e=>{if(e.target===certificateModal)closeCertificateModal()});
  document.addEventListener('keydown',e=>{if(!certificateModal.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeCertificateModal()}if(e.key==='Tab'){const els=[certClose,...certificateModal.querySelectorAll('a')];const idx=els.indexOf(document.activeElement);if(e.shiftKey&&idx===0){e.preventDefault();els[els.length-1].focus()}else if(!e.shiftKey&&idx===els.length-1){e.preventDefault();els[0].focus()}}});
